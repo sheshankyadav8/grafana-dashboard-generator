@@ -1,0 +1,25 @@
+{
+  "id": 99,
+  "uid": "checkout-latency",
+  "title": "Checkout Latency",
+  "schemaVersion": 39,
+  "refresh": "1m",
+  "panels": [
+    {
+      "id": 1,
+      "title": "p99 latency",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "${DS_PROMETHEUS}",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.99, sum(rate(checkout_latency_bucket[5m])) by (le))"
+        }
+      ]
+    }
+  ]
+}
+

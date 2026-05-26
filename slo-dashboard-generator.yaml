@@ -1,0 +1,32 @@
+operator:
+  namespace: observability
+  instanceSelector:
+    dashboards: grafana
+
+environments:
+  dev:
+    grafanaUrl: https://grafana-dev.example.com
+    tokenEnv: GRAFANA_DEV_TOKEN
+  stage:
+    grafanaUrl: https://grafana-stage.example.com
+    tokenEnv: GRAFANA_STAGE_TOKEN
+  prod:
+    grafanaUrl: https://grafana.example.com
+    tokenEnv: GRAFANA_PROD_TOKEN
+
+teams:
+  platform:
+    owner: platform-sre@example.com
+    folder: Platform
+
+policies:
+  allowedDatasources:
+    - '${DS_PROMETHEUS}'
+    - Prometheus
+  forbiddenLiterals:
+    - localhost
+    - 127.0.0.1
+    - grafana-dev
+    - grafana-stage
+  minRefreshSeconds: 30
+
