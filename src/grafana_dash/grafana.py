@@ -6,7 +6,7 @@ from typing import Any, Dict, Optional
 
 import httpx
 
-from slo_dash.config import Environment
+from grafana_dash.config import Environment
 
 
 @dataclass(frozen=True)

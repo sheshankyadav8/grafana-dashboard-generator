@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 FILES = {
-    "slo-dashboard-generator.yaml": """operator:
+    "grafana-dashboard-generator.yaml": """operator:
   namespace: observability
   instanceSelector:
     dashboards: grafana
@@ -69,8 +69,8 @@ jobs:
           python-version: '3.11'
       - run: pip install -e ".[dev]"
       - run: pytest
-      - run: slo-dash validate
-      - run: slo-dash render --check
+      - run: grafana-dash validate
+      - run: grafana-dash render --check
 """,
 }
 

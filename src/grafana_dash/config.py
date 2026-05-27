@@ -7,7 +7,7 @@ from typing import Any, Dict, List, Mapping, Optional
 import yaml
 
 
-DEFAULT_CONFIG_PATH = "slo-dashboard-generator.yaml"
+DEFAULT_CONFIG_PATH = "grafana-dashboard-generator.yaml"
 
 
 @dataclass(frozen=True)

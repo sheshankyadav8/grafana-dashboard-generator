@@ -5,8 +5,8 @@ from typing import Any, Dict, Optional
 
 import yaml
 
-from slo_dash.config import ProjectConfig
-from slo_dash.normalize import dashboard_json_block, sanitize_name
+from grafana_dash.config import ProjectConfig
+from grafana_dash.normalize import dashboard_json_block, sanitize_name
 
 
 def render_grafana_dashboard(
@@ -28,13 +28,13 @@ def render_grafana_dashboard(
             "name": resource_name,
             "namespace": config.operator.namespace,
             "labels": {
-                "app.kubernetes.io/managed-by": "slo-dashboard-generator",
-                "slo-dash.dev/team": team.name,
+                "app.kubernetes.io/managed-by": "grafana-dashboard-generator",
+                "grafana-dash.dev/team": team.name,
             },
             "annotations": {
-                "slo-dash.dev/owner": team.owner,
-                "slo-dash.dev/folder": folder_name,
-                "slo-dash.dev/target-env": target_env,
+                "grafana-dash.dev/owner": team.owner,
+                "grafana-dash.dev/folder": folder_name,
+                "grafana-dash.dev/target-env": target_env,
             },
         },
         "spec": {

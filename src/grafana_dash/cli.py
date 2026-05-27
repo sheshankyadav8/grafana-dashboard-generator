@@ -7,12 +7,12 @@ from typing import Optional
 import typer
 from rich.console import Console
 
-from slo_dash.config import DEFAULT_CONFIG_PATH, load_config
-from slo_dash.grafana import fetch_dashboard_by_uid
-from slo_dash.normalize import normalize_dashboard
-from slo_dash.render import write_dashboard_resource
-from slo_dash.scaffold import init_project
-from slo_dash.validate import check_render_deterministic, validate_repository
+from grafana_dash.config import DEFAULT_CONFIG_PATH, load_config
+from grafana_dash.grafana import fetch_dashboard_by_uid
+from grafana_dash.normalize import normalize_dashboard
+from grafana_dash.render import write_dashboard_resource
+from grafana_dash.scaffold import init_project
+from grafana_dash.validate import check_render_deterministic, validate_repository
 
 
 app = typer.Typer(help="Promote Grafana dashboards through GitOps and Grafana Operator.")
@@ -114,8 +114,8 @@ def _print_next_steps(path: Path) -> None:
     console.print()
     console.print("[bold]Next steps[/bold]")
     console.print(f"  git add {path}")
-    console.print("  slo-dash validate")
-    console.print("  slo-dash render --check")
+    console.print("  grafana-dash validate")
+    console.print("  grafana-dash render --check")
     console.print("  git commit -m 'Add Grafana dashboard'")
 
 

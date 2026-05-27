@@ -5,14 +5,14 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from slo_dash.cli import app
+from grafana_dash.cli import app
 
 
 runner = CliRunner()
 
 
 def test_init_creates_scaffold(tmp_path: Path):
-    result = runner.invoke(app, ["init"], catch_exceptions=False, env={}, prog_name="slo-dash",)
+    result = runner.invoke(app, ["init"], catch_exceptions=False, env={}, prog_name="grafana-dash",)
 
     assert result.exit_code == 0
 

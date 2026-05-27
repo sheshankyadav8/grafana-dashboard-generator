@@ -1,4 +1,4 @@
-# slo-dashboard-generator
+# grafana-dashboard-generator
 
 Promote Grafana dashboards from lower environments to production through GitHub PR review, CI validation, ArgoCD, and Grafana Operator.
 
@@ -23,17 +23,17 @@ pip install -e ".[dev]"
 ## Quick start
 
 ```bash
-slo-dash init
-slo-dash wrap --file examples/dashboard.json --team platform --name api-latency
-slo-dash validate
-slo-dash render --check
+grafana-dash init
+grafana-dash wrap --file examples/dashboard.json --team platform --name api-latency
+grafana-dash validate
+grafana-dash render --check
 ```
 
 Export from lower Grafana:
 
 ```bash
 export GRAFANA_DEV_TOKEN="..."
-slo-dash export --env dev --uid api-latency --team platform --name api-latency
+grafana-dash export --env dev --uid api-latency --team platform --name api-latency
 ```
 
 The CLI writes generated resources to:
@@ -50,7 +50,7 @@ dashboards/overlays/prod
 
 ## Configuration
 
-The project config lives at `slo-dashboard-generator.yaml`.
+The project config lives at `grafana-dashboard-generator.yaml`.
 
 ```yaml
 operator:
@@ -81,7 +81,7 @@ policies:
 
 ## Validation
 
-`slo-dash validate` blocks promotion for:
+`grafana-dash validate` blocks promotion for:
 
 - Invalid dashboard JSON.
 - Missing `uid`, `title`, or `panels`.

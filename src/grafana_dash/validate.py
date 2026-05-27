@@ -8,8 +8,8 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 import yaml
 
-from slo_dash.config import ProjectConfig
-from slo_dash.render import render_grafana_dashboard
+from grafana_dash.config import ProjectConfig
+from grafana_dash.render import render_grafana_dashboard
 
 
 @dataclass(frozen=True)
@@ -74,12 +74,12 @@ def validate_resource_metadata(
         issues.append(ValidationIssue(str(path), "metadata.name is required"))
     if metadata.get("namespace") != config.operator.namespace:
         issues.append(ValidationIssue(str(path), f"metadata.namespace must be {config.operator.namespace}"))
-    if not annotations.get("slo-dash.dev/owner"):
-        issues.append(ValidationIssue(str(path), "metadata annotation slo-dash.dev/owner is required"))
-    if not annotations.get("slo-dash.dev/folder"):
-        issues.append(ValidationIssue(str(path), "metadata annotation slo-dash.dev/folder is required"))
-    if not annotations.get("slo-dash.dev/target-env"):
-        issues.append(ValidationIssue(str(path), "metadata annotation slo-dash.dev/target-env is required"))
+    if not annotations.get("grafana-dash.dev/owner"):
+        issues.append(ValidationIssue(str(path), "metadata annotation grafana-dash.dev/owner is required"))
+    if not annotations.get("grafana-dash.dev/folder"):
+        issues.append(ValidationIssue(str(path), "metadata annotation grafana-dash.dev/folder is required"))
+    if not annotations.get("grafana-dash.dev/target-env"):
+        issues.append(ValidationIssue(str(path), "metadata annotation grafana-dash.dev/target-env is required"))
     if not spec.get("folder"):
         issues.append(ValidationIssue(str(path), "spec.folder is required"))
     if _mapping(_mapping(spec.get("instanceSelector")).get("matchLabels")) != config.operator.instance_selector:
@@ -130,15 +130,15 @@ def check_render_deterministic(config: ProjectConfig, root: Path = Path(".")) ->
 
         annotations = _mapping(_mapping(resource.get("metadata")).get("annotations"))
         labels = _mapping(_mapping(resource.get("metadata")).get("labels"))
-        team_name = str(labels.get("slo-dash.dev/team", ""))
+        team_name = str(labels.get("grafana-dash.dev/team", ""))
         dashboard_name = resource_path.stem
         rendered = render_grafana_dashboard(
             dashboard=dashboard,
             config=config,
             team_name=team_name,
             dashboard_name=dashboard_name,
-            folder=str(annotations.get("slo-dash.dev/folder", "")),
-            target_env=str(annotations.get("slo-dash.dev/target-env", "prod")),
+            folder=str(annotations.get("grafana-dash.dev/folder", "")),
+            target_env=str(annotations.get("grafana-dash.dev/target-env", "prod")),
         )
         if resource_path.read_text() != rendered:
             issues.append(ValidationIssue(str(resource_path), "rendered output is not deterministic"))

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "slo-dashboard-generator"
+name = "grafana-dashboard-generator"
 version = "0.1.0"
 description = "Promote Grafana dashboards through GitHub, CI, ArgoCD, and Grafana Operator."
 readme = "README.md"
@@ -27,10 +27,10 @@ dev = [
 ]
 
 [project.scripts]
-slo-dash = "slo_dash.cli:app"
+grafana-dash = "grafana_dash.cli:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/slo_dash"]
+packages = ["src/grafana_dash"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

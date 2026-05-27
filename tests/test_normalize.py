@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from slo_dash.normalize import normalize_dashboard, sanitize_name
+from grafana_dash.normalize import normalize_dashboard, sanitize_name
 
 
 def test_normalize_removes_volatile_fields():

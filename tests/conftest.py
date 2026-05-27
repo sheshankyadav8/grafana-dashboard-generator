@@ -4,12 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from slo_dash.config import load_config
+from grafana_dash.config import load_config
 
 
 @pytest.fixture()
 def repo(tmp_path: Path) -> Path:
-    (tmp_path / "slo-dashboard-generator.yaml").write_text(
+    (tmp_path / "grafana-dashboard-generator.yaml").write_text(
         """operator:
   namespace: observability
   instanceSelector:
@@ -37,5 +37,5 @@ policies:
 
 @pytest.fixture()
 def config(repo: Path):
-    return load_config(repo / "slo-dashboard-generator.yaml")
+    return load_config(repo / "grafana-dashboard-generator.yaml")
 

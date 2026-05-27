@@ -4,8 +4,8 @@ import json
 
 import yaml
 
-from slo_dash.normalize import normalize_dashboard
-from slo_dash.render import render_grafana_dashboard
+from grafana_dash.normalize import normalize_dashboard
+from grafana_dash.render import render_grafana_dashboard
 
 
 def test_render_grafana_dashboard_cr(config):

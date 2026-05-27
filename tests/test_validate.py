@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from slo_dash.normalize import normalize_dashboard
-from slo_dash.render import write_dashboard_resource
-from slo_dash.validate import check_render_deterministic, validate_repository
+from grafana_dash.normalize import normalize_dashboard
+from grafana_dash.render import write_dashboard_resource
+from grafana_dash.validate import check_render_deterministic, validate_repository
 
 
 def test_validate_repository_passes_for_generated_dashboard(config, repo: Path, monkeypatch):

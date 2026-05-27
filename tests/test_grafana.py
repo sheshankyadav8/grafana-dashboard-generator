@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from slo_dash.grafana import parse_dashboard_response
+from grafana_dash.grafana import parse_dashboard_response
 
 
 def test_parse_dashboard_response_extracts_dashboard_and_folder():

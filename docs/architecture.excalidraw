@@ -180,13 +180,13 @@
       "updated": 1,
       "link": null,
       "locked": false,
-      "text": "slo-dash CLI\nexport / wrap",
+      "text": "grafana-dash CLI\nexport / wrap",
       "fontSize": 20,
       "fontFamily": 1,
       "textAlign": "center",
       "verticalAlign": "middle",
       "containerId": null,
-      "originalText": "slo-dash CLI\nexport / wrap",
+      "originalText": "grafana-dash CLI\nexport / wrap",
       "lineHeight": 1.25
     },
     {
